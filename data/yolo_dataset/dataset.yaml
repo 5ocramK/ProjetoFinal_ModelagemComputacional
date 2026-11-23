@@ -1,4 +1,4 @@
-# Configuração do Dataset YOLO - Projeto de Detecção e Análise de Pluma
+# Configuração do Dataset YOLO
 path: ../data/yolo_dataset  # diretório raiz do dataset
 train: images/train         # imagens de treino (relativo a 'path')
 val: images/val             # imagens de validação

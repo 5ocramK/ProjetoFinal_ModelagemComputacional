@@ -5,7 +5,7 @@
 
 ---
 
-## 📌 Resumo e Objetivo
+##  Resumo e Objetivo
 
 Este repositório implementa um fluxo computacional completo e reprodutível para **detectar, segmentar e caracterizar plumas em vídeos e sequências de imagens**, acompanhando sua evolução geométrica e espaço-temporal e integrando as observações visuais com variáveis meteorológicas georreferenciadas do **Copernicus ERA5** (componentes do vento $u$ e $v$, temperatura do ar, umidade e precipitação).
 
@@ -13,11 +13,11 @@ O projeto foi estruturado para execução direta no **Google Colab** (com suport
 
 ---
 
-## 🚀 Executar no Google Colab
+## Executar no Google Colab
 
 Todo o pipeline (pré-processamento, Super-Resolução, treinamento e inferência do detector YOLO, segmentação assistida por SAM, rastreamento temporal do centroide e integração com o ERA5) está consolidado no notebook principal:
 
-- 📓 **[`notebooks/ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb`](notebooks/ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb)**
+- **[`notebooks/ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb`](notebooks/ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb)**
 
 ### Como rodar passo a passo após coletar seus vídeos/imagens:
 1. Abra o arquivo `notebooks/ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb` no **Google Colab** (`Arquivo > Fazer upload de notebook` ou diretamente via link do GitHub no Colab).
@@ -31,7 +31,7 @@ Todo o pipeline (pré-processamento, Super-Resolução, treinamento e inferênci
 
 ---
 
-## 📂 Estrutura do Repositório
+## Estrutura do Repositório
 
 ```text
 ProjetoFinal_ModelagemComputacional/
@@ -58,7 +58,7 @@ ProjetoFinal_ModelagemComputacional/
 
 ---
 
-## 🔬 Metodologia e Conformidade com o Enunciado
+## Metodologia e Conformidade com o Enunciado
 
 | Etapa do Enunciado | Implementação no Projeto | Artefatos Gerados |
 | :--- | :--- | :--- |
@@ -73,7 +73,7 @@ ProjetoFinal_ModelagemComputacional/
 
 ---
 
-## ⚠️ Incertezas e Limites Metodológicos Explicitados
+## Incertezas e Limites Metodológicos Explicitados
 
 1. **Medidas Aparentes vs. Grandezas Físicas (Seções 7 e 8):** Sem calibração intrínseca/extrínseca da câmera e distância exata câmera-pluma, a área ($A_t$) e o vetor de deslocamento aparente ($\Delta \mathbf{c}_t = \mathbf{c}_{t+1} - \mathbf{c}_t$) representam projeções bidimensionais no plano do sensor (em pixels e $\text{pixels/s}$), não correspondendo diretamente a áreas em $\text{m}^2$ ou velocidades físicas do escoamento em $\text{m/s}$.
 2. **Contornos Difusos na Segmentação (Seção 7):** Plumas reais apresentam gradiente contínuo de opacidade nas bordas devido à difusão turbulenta. As máscaras geradas pelo SAM são tratadas como estimativas da envoltória visível de maior contraste.

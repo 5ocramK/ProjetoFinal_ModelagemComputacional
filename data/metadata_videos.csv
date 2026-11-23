@@ -1,4 +1,4 @@
 video_id,filename,source,capture_date_local,capture_time_local,timezone,capture_datetime_utc,latitude,longitude,location_uncertainty_m,camera_model,resolution,fps,camera_azimuth_deg,weather_notes,split_group
-vid_01,meu_video_pluma.mp4,Captura Propria,2026-11-24,14:30:00,America/Sao_Paulo (UTC-3),2026-11-24T17:30:00Z,-23.1896,-45.8841,15.0,Smartphone Camera,1920x1080,30,180,Ceu parcialmente nublado com vento moderado,teste_validacao_propria
-seq_01,sequencia_treino_01.mp4,Dataset Publico / Coleta,2026-11-20,10:00:00,America/Sao_Paulo (UTC-3),2026-11-20T13:00:00Z,-23.2237,-45.9009,50.0,Camera Fixa,1280x720,30,90,Bom contraste e iluminacao diurna,treino
-seq_02,sequencia_val_01.mp4,Dataset Publico / Coleta,2026-11-21,16:15:00,America/Sao_Paulo (UTC-3),2026-11-21T19:15:00Z,-23.2237,-45.9009,50.0,Camera Fixa,1280x720,30,90,Fundo com nuvens semelhantes a pluma,validacao
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
