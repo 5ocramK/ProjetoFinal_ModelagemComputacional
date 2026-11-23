@@ -1,0 +1,23 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.env
+.venv/
+venv/
+
+# Pesos brutos pré-treinados pesados (serão baixados automaticamente no Colab)
+*.pt
+*.pth
+*.onnx
+# Exceção: permitir salvar o melhor peso treinado final do projeto se for pequeno (<100MB)
+!results/yolo_runs/**/weights/best.pt
+
+# Vídeos brutos muito grandes (>100MB limite do GitHub) - manter metadados e amostras
+# Caso seu vídeo seja pequeno (<50MB), você pode remover a linha abaixo
+# data/raw/*.mp4
+
+# Sistema
+.DS_Store
+Thumbs.db
