@@ -1,6 +1,6 @@
-# Projeto Final — Detecção e Análise Espaço-Temporal de Plumas
+# Projeto Final - Detecção e Análise Espaço-Temporal de Plumas
 
-**Disciplina:** Modelagem Computacional — Profa. Dra. Raquel Lobosco  
+**Disciplina:** Modelagem Computacional - Profa. Dra. Raquel Lobosco  
 **Instituição:** Universidade Federal de São Paulo (UNIFESP)  
 
 ---
