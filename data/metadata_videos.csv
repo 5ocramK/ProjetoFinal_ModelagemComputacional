@@ -1,4 +1,4 @@
-video_id,filename,source,capture_date_local,capture_time_local,timezone,capture_datetime_utc,latitude,longitude,location_uncertainty_m,camera_model,resolution,fps,camera_azimuth_deg,weather_notes,split_group
-,,,2026-11-24,,,2026-11-24,,,,,,,,,
-,,,2026-11-20,,,2026-11-20,,,,,,,,,
-,,,2026-11-21,,,2026-11-21,,,,,,,,,
+media_id,filename,source,capture_date_local,capture_time_local,timezone,capture_datetime_utc,latitude,longitude,location_uncertainty_m,camera_model,resolution,fps,camera_azimuth_deg,weather_notes,split_group
+vid_01,videoVapor-VentoEra5.mp4,Captura Propria (Validacao),2026-12-06,16:00:00,America/Sao_Paulo (UTC-3),2026-12-06T19:00:00Z,-23.2217,-45.8906,50.0,Smartphone Camera (Rua Cisne - Jardim Satelite - SJC/SP),360x640,30,90,Vapor de agua em caneca ao ar livre com baixo contraste frente a fachada clara e ceu nublado,validacao_video_proprio
+cloud_01,Nuvens-06-12-26.jpeg,Captura Propria (Negativo Nao-Pluma),2026-12-06,16:00:00,America/Sao_Paulo (UTC-3),2026-12-06T19:00:00Z,-23.2217,-45.8906,50.0,Smartphone Camera (Jardim Satelite - SJC/SP),Original,N/A,N/A,Nuvens atmosfericas sem pluma para avaliar falsos positivos do detector YOLO,teste_negativo
+cloud_02,Nuvens1-06-12-26.jpeg,Captura Propria (Negativo Nao-Pluma),2026-12-06,16:00:00,America/Sao_Paulo (UTC-3),2026-12-06T19:00:00Z,-23.2217,-45.8906,50.0,Smartphone Camera (Jardim Satelite - SJC/SP),Original,N/A,N/A,Nuvens atmosfericas sem pluma para avaliar falsos positivos do detector YOLO,teste_negativo
