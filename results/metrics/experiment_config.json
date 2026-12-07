@@ -1,0 +1,9 @@
+{
+  "timestamp_execucao_utc": "2026-12-07T01:32:34.469811+00:00",
+  "seed": 42,
+  "python_version": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "torch_version": "2.14.1+cu130",
+  "cuda_available": true,
+  "gpu_device": "Tesla T4",
+  "opencv_version": "4.14.0"
+}

@@ -1,80 +1,78 @@
-# Projeto Final - Detecção e Análise Espaço-Temporal de Plumas
+# Projeto Final — Detecção e Análise Espaço-Temporal de Plumas
 
-**Disciplina:** Modelagem Computacional - Profa. Dra. Raquel Lobosco  
+**Disciplina:** Modelagem Computacional — Profa. Dra. Raquel Lobosco  
 **Instituição:** Universidade Federal de São Paulo (UNIFESP)  
 
----
-
-##  Resumo e Objetivo
-
-Este repositório implementa um fluxo computacional completo e reprodutível para **detectar, segmentar e caracterizar plumas em vídeos e sequências de imagens**, acompanhando sua evolução geométrica e espaço-temporal e integrando as observações visuais com variáveis meteorológicas georreferenciadas do **Copernicus ERA5** (componentes do vento $u$ e $v$, temperatura do ar, umidade e precipitação).
-
-O projeto foi estruturado para execução direta no **Google Colab** (com suporte a GPU) e documenta explicitamente as incertezas associadas à resolução espacial/temporal das imagens, à projeção 2D da câmera sem calibração métrica e à diferença de escala frente à grade meteorológica do ERA5.
+[![Abrir no Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/5ocramK/ProjetoFinal_ModelagemComputacional/blob/main/notebooks/ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb)
 
 ---
 
-## Executar no Google Colab
+## 📌 Resumo e Objetivo
 
-Todo o pipeline (pré-processamento, Super-Resolução, treinamento e inferência do detector YOLO, segmentação assistida por SAM, rastreamento temporal do centroide e integração com o ERA5) está consolidado no notebook principal:
+Este repositório apresenta um fluxo computacional reprodutível para **detectar, segmentar e caracterizar plumas em imagens e vídeos**, integrando visão computacional (**YOLO + SAM + Super-Resolução**), rastreamento temporal do centroide e dados meteorológicos georreferenciados do **Copernicus ERA5** (componentes do vento $u_{10}$ e $v_{10}$, temperatura a $2\text{ m}$, umidade relativa e precipitação).
 
-- **[`notebooks/ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb`](notebooks/ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb)**
-
-### Como rodar passo a passo após coletar seus vídeos/imagens:
-1. Abra o arquivo `notebooks/ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb` no **Google Colab** (`Arquivo > Fazer upload de notebook` ou diretamente via link do GitHub no Colab).
-2. Ative a GPU em `Ambiente de execução > Alterar o tipo de ambiente de execução > GPU T4`.
-3. Na **Seção 1** do notebook, preencha o dicionário `VIDEO_METADATA` com os dados reais da sua gravação:
-   - Nome do arquivo de vídeo (`filename`), data e horário local + horário convertido para **UTC** (`capture_datetime_utc`);
-   - Coordenadas geográficas (`latitude`, `longitude`), incerteza em metros (`location_uncertainty_m`) e azimute da câmera (`camera_azimuth_deg`).
-4. Faça o upload do seu vídeo (`.mp4`) e do seu dataset anotado no formato YOLO (`.zip`) na célula interativa de upload (ou teste imediatamente o pipeline completo ativando `USE_SYNTHETIC_DEMO = True`).
-5. Execute todas as células (`Ambiente de execução > Executar tudo`).
-6. Ao final (**Seção 10**), o notebook faz o download automático do arquivo `resultados_projeto_pluma.zip` contendo todas as tabelas `.csv`, métricas `.json`, figuras `.png`, máscaras do SAM e pesos `best.pt` para você extrair na raiz deste repositório e fazer `git push`.
+O relatório completo com todas as métricas, tabelas e respostas detalhadas às **5 Perguntas de Pesquisa** do enunciado está em:
+- 📄 **[`docs/RELATORIO_ANALISE_RESULTADOS.md`](docs/RELATORIO_ANALISE_RESULTADOS.md)**
 
 ---
 
-## Estrutura do Repositório
+## 📊 Principais Resultados Visuais
+
+### 1. Detecção YOLO + Segmentação SAM no Conjunto de Teste Independente (Plumas Reais e Fotos Negativas de Nuvens)
+![Painel YOLO + SAM no Teste Independente](results/figures/painel_teste_real_yolo_sam.png)
+
+### 2. Análise Temporal do Vídeo Próprio (`videoVapor-VentoEra5.mp4`, SJC/SP) e Vetor de Vento Copernicus ERA5 (`2026-12-06T19:00:00Z`)
+![Painel Análise Temporal e ERA5](results/figures/painel_analise_pluma_era5.png)
+
+---
+
+## 🔬 Síntese Quantitativa dos Experimentos
+
+- **Dataset de imagens reais:** 36 fotos de plumas industriais/vapor coletadas via API do Wikimedia Commons (`data/metadata_plumas_wikimedia.csv`) + 2 fotos próprias de nuvens negativas (`data/raw/nuvens/`), anotadas no Roboflow e divididas em `train` (22 imgs / 42 caixas), `val` (6 imgs / 17 caixas) e `test` independente (3 plumas + 2 negativos de nuvens).
+- **Vídeo próprio de validação:** `data/raw/videoVapor-VentoEra5.mp4` capturado na **Rua Cisne, Jardim Satélite, São José dos Campos – SP** (`lat = -23.2217`, `lon = -45.8906`, `2026-12-06 16:00 BRT` / `19:00 UTC`), com 18 quadros extraídos.
+- **Detector YOLO (`yolov8n.pt`, `imgsz=640`, `batch=4`, `seed=42`):**
+  - Convergência excelente em plumas diurnas de alto contraste (`pluma_031`: `conf = 0.4805`, máscara SAM de `932.602 px`, ocupando `42,5%` da imagem).
+  - Limitações explicitadas sob baixa iluminação noturna (`pluma_024`/`pluma_025`), falsos positivos em superfícies urbanas claras nas fotos de teste negativas (`mAP@50 = 0.0178`, `Precision = 0.1632`, `Recall = 0.0833`) e *domain shift* / baixo contraste no vapor translúcido do vídeo próprio.
+- **Super-Resolução 2x (`results/metrics/super_resolution_comparison.csv`):** Ganho discreto em confiança nas imagens de teste (`+0.0032` em média, elevando `pluma_025` de `0.1854` para `0.2033`), porém sem resolver baixo contraste real e podendo intensificar falsos positivos em bordas artificiais (`-0.0150` em média no vídeo próprio).
+- **Copernicus ERA5 (`2026-12-06T19:00:00Z`, célula `-23.2337, -45.8491`):** Vento a 10 m de `2.10 m/s` soprando de `38°` (NE) para `218°` (SW) ($u_{10} = -1.293\text{ m/s}$, $v_{10} = -1.655\text{ m/s}$), temperatura `22.6 °C`, umidade `82.0%` e precipitação `0.0 mm`.
+
+---
+
+## 📂 Estrutura do Repositório
 
 ```text
 ProjetoFinal_ModelagemComputacional/
-├── ProjetoFinal_Enunciado.pdf                 # Enunciado oficial do projeto
-├── README.md                                  # Documentação principal e instruções de reprodutibilidade
-├── requirements.txt                           # Dependências Python com versões definidas
-├── notebooks/
-│   └── ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb  # Notebook completo para Google Colab
+├── ProjetoFinal_Enunciado.pdf                              # Enunciado oficial da disciplina
+├── README.md                                               # Visão geral, resultados e reprodutibilidade
+├── requirements.txt                                        # Dependências Python
 ├── docs/
-│   └── GUIA_COLETA_E_RELATORIO.md             # Checklist de gravação e template das 5 Perguntas de Pesquisa
+│   └── RELATORIO_ANALISE_RESULTADOS.md                     # Respostas às 5 Perguntas de Pesquisa e análise de incertezas
+├── notebooks/
+│   └── ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb     # Pipeline completo executável no Google Colab (GPU T4)
+├── scripts/
+│   ├── download_wikimedia_plumes.py                        # Coleta reprodutível das 36 imagens via API Wikimedia Commons
+│   └── prepare_roboflow_dataset.py                         # Conversão COCO -> YOLO e inclusão dos negativos de nuvens
 ├── data/
-│   ├── metadata_videos.csv                    # Registro documentado de vídeos, horários UTC, coordenadas e câmera
-│   ├── raw/                                   # Vídeos originais brutos (preservados sem alteração)
-│   ├── frames/                                # Quadros extraídos com timestamp UTC vinculado
-│   ├── super_res/                             # Quadros ampliados por Super-Resolução (vinculados aos originais)
-│   ├── yolo_dataset/                          # Dataset dividido por sequência em train/, val/ e test/ + dataset.yaml
-│   └── era5/                                  # Dados meteorológicos extraídos do Copernicus ERA5
+│   ├── metadata_videos.csv                                 # Metadados geográficos e temporais (UTC) das mídias próprias
+│   ├── metadata_plumas_wikimedia.csv                       # Fonte, licença, câmera, data e GPS das 36 plumas
+│   ├── frames_manifest.csv                                 # Índice de quadros extraídos do vídeo com timestamps UTC
+│   ├── sr_linked_manifest.csv                              # Vínculo entre imagens originais e versões Super-Resolução 2x
+│   ├── era5/era5_hourly_extracted.csv                      # Série horária Copernicus ERA5 extraída para SJC/SP
+│   ├── raw/                                                # Vídeo próprio (.mp4), fotos de nuvens e 36 fotos brutas de plumas
+│   └── yolo_dataset/                                       # Dataset dividido em images/{train,val,test} e labels/{train,val,test}
 └── results/
-    ├── yolo_runs/                             # Pesos treinados (best.pt), curvas de perda e predições do YOLO
-    ├── sam_masks/                             # Imagens com sobreposição de bounding box YOLO, máscara SAM e centroide
-    ├── figures/                               # Painéis gráficos de evolução temporal e comparação com vento ERA5
-    └── metrics/                               # Configurações (seed, versões), métricas mAP e séries temporais (.csv/.json)
+    ├── figures/                                            # Painéis gráficos finais (.png)
+    ├── metrics/                                            # Configurações (seed/versões), métricas JSON e séries CSV
+    ├── sam_masks/                                          # Máscaras SAM + caixas YOLO + centroides (teste real e vídeo)
+    └── yolo_runs/
+        ├── plume_detector_v1/                              # Peso treinado (weights/best.pt), curvas de perda e matriz de confusão
+        └── test_predictions/                               # Predições visuais do YOLO no conjunto de teste independente
 ```
 
 ---
 
-## Metodologia e Conformidade com o Enunciado
+## ▶️ Como Reproduzir no Google Colab
 
-| Etapa do Enunciado | Implementação no Projeto | Artefatos Gerados |
-| :--- | :--- | :--- |
-| **1–3. Dados e Metadados** | Registro de origem, câmera, resolução, coordenadas $(\text{lat}, \text{lon})$, incerteza (m) e horários padronizados em **UTC**. Inclusão de cenas com estruturas semelhantes não-pluma. | `data/metadata_videos.csv`, `data/frames_manifest.csv` |
-| **4. Divisão dos Dados** | Separação prévia em `train`, `val` e `test` agrupada por sequência/vídeo e data, impedindo que quadros consecutivos fiquem divididos entre treino e teste (*data leakage*). | `data/yolo_dataset/dataset.yaml` |
-| **5. Pré-processamento e Super-Resolução** | Manutenção dos arquivos originais intocados, geração de versões ampliadas $2\times$ vinculadas e avaliação comparativa direta (com vs. sem SR) em conjunto de teste independente. | `data/sr_linked_manifest.csv`, `results/metrics/super_resolution_comparison.csv` |
-| **6. Detector YOLO** | Treinamento do detector YOLO para a classe `pluma` com semente fixa (`SEED = 42`), resolução, épocas e *data augmentation* documentados. | `results/metrics/yolo_hyperparameters.json`, `results/metrics/yolo_test_metrics.json` |
-| **7. Segmentação SAM e Atributos Visuais** | Uso das caixas preditas pelo YOLO como *prompts* para o **Segment Anything Model (SAM)** e extração de: área aparente (px), largura, altura, razão largura/altura, centroide $(u_t, v_t)$, orientação principal (°) e proporção da imagem. | `results/sam_masks/`, `results/metrics/temporal_plume_characterization.csv` |
-| **8. Análise Temporal e Deslocamento Aparente** | Associação entre quadros consecutivos, cálculo de $\Delta \mathbf{c}_t = \mathbf{c}_{t+1} - \mathbf{c}_t$ em pixels e registro explícito de lacunas sem detecção (`sem_deteccao` / `reinicio_apos_lacuna`), sem interpolar intervalos longos. | `results/metrics/temporal_plume_characterization.csv` |
-| **9. Integração Meteorológica ERA5** | Extração das componentes do vento $u_{10}$ e $v_{10}$ ($\text{m/s}$), temperatura a $2\text{ m}$ ($^\circ\text{C}$), umidade relativa e precipitação no mesmo horário UTC e célula de grade mais próxima, com comparação direcional e discussão das diferenças de escala. | `data/era5/era5_hourly_extracted.csv`, `results/metrics/integrated_plume_era5.csv`, `results/figures/painel_analise_pluma_era5.png` |
-| **10. Reprodutibilidade** | Sementes aleatórias fixadas (`random`, `numpy`, `torch`), registro automático de versões de software/GPU e hiperparâmetros em JSON. | `results/metrics/experiment_config.json` |
-
----
-
-## Incertezas e Limites Metodológicos Explicitados
-
-1. **Medidas Aparentes vs. Grandezas Físicas (Seções 7 e 8):** Sem calibração intrínseca/extrínseca da câmera e distância exata câmera-pluma, a área ($A_t$) e o vetor de deslocamento aparente ($\Delta \mathbf{c}_t = \mathbf{c}_{t+1} - \mathbf{c}_t$) representam projeções bidimensionais no plano do sensor (em pixels e $\text{pixels/s}$), não correspondendo diretamente a áreas em $\text{m}^2$ ou velocidades físicas do escoamento em $\text{m/s}$.
-2. **Contornos Difusos na Segmentação (Seção 7):** Plumas reais apresentam gradiente contínuo de opacidade nas bordas devido à difusão turbulenta. As máscaras geradas pelo SAM são tratadas como estimativas da envoltória visível de maior contraste.
-3. **Escala de Grade do ERA5 vs. Microambiente Local (Seção 9):** Os dados de reanálise do Copernicus ERA5 possuem resolução espacial de grade ($\sim 0.25^\circ \approx 28\text{ km}$) e resolução temporal horária. Portanto, descrevem o escoamento sinótico/mesoescala médio da célula e podem divergir de flutuações turbulentas locais, efeitos de topografia/edificações e do empuxo térmico inicial da pluma.
+1. Clique no selo **"Abrir no Google Colab"** no topo deste README.
+2. Ative a GPU em `Ambiente de execução > Alterar o tipo de ambiente de execução > GPU T4`.
+3. Clique em `Ambiente de execução > Executar tudo` — o notebook clona automaticamente este repositório com os dados brutos, treina o YOLO com `SEED = 42`, executa a segmentação SAM, avalia a Super-Resolução 2x, consulta o Copernicus ERA5 e gera todos os gráficos e métricas.

@@ -1,0 +1,6 @@
+filename,detected,yolo_conf,area_px,width_px,height_px,aspect_ratio,centroid_u_px,centroid_v_px,orientation_deg,image_proportion,bbox_min_u,bbox_min_v,bbox_max_u,bbox_max_v
+Nuvens-06-12-26.jpeg,True,0.332,142756.0,509.0,311.0,1.6367,239.93,1442.62,-3.1,0.074352,0.0,1289.0,509.0,1600.0
+Nuvens1-06-12-26.jpeg,True,0.6048,342287.0,867.0,709.0,1.2228,321.32,1359.87,29.58,0.178274,0.0,891.0,867.0,1600.0
+pluma_024_jpg.rf.ytBCtGDpvTQpXGvPmxEf.jpg,True,0.3387,141660.0,1206.0,145.0,8.3172,580.12,655.49,-0.4,0.153711,0.0,575.0,1206.0,720.0
+pluma_025_jpg.rf.WwfRQVewka0gYXbbGl2z.jpg,False,0.0,,,,,,,,,,,,
+pluma_031_jpg.rf.JP6m2TCSLUmJBwEvXOKl.jpg,True,0.4805,932602.0,1051.0,1271.0,0.8269,802.74,539.92,-85.72,0.424589,223.0,0.0,1274.0,1271.0

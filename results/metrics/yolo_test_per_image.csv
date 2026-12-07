@@ -1,0 +1,6 @@
+filename,type,detections_conf_025,max_conf,false_positive_on_cloud
+Nuvens-06-12-26.jpeg,negativo_nuvem,1,0.332,True
+Nuvens1-06-12-26.jpeg,negativo_nuvem,1,0.6048,True
+pluma_024_jpg.rf.ytBCtGDpvTQpXGvPmxEf.jpg,positivo_pluma,1,0.3387,False
+pluma_025_jpg.rf.WwfRQVewka0gYXbbGl2z.jpg,positivo_pluma,0,0.0,False
+pluma_031_jpg.rf.JP6m2TCSLUmJBwEvXOKl.jpg,positivo_pluma,3,0.4805,False

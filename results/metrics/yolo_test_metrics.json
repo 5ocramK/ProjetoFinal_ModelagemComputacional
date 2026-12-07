@@ -1,0 +1,8 @@
+{
+  "mAP50": 0.0178,
+  "mAP50_95": 0.0089,
+  "precision": 0.1632,
+  "recall": 0.0833,
+  "negative_cloud_images_tested": 2,
+  "false_positives_on_clouds": 2
+}
