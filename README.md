@@ -1,22 +1,22 @@
 # Projeto Final — Detecção e Análise Espaço-Temporal de Plumas
 
-**Disciplina:** Modelagem Computacional — Profa. Dra. Raquel Lobosco  
+**Disciplina:** Modelagem Computacional - Profa. Dra. Raquel Lobosco  
 **Instituição:** Universidade Federal de São Paulo (UNIFESP)  
 
 [![Abrir no Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/5ocramK/ProjetoFinal_ModelagemComputacional/blob/main/notebooks/ProjetoFinal_Deteccao_Analise_Pluma_Colab.ipynb)
 
 ---
 
-## 📌 Resumo e Objetivo
+## Resumo e Objetivo
 
 Este repositório apresenta um fluxo computacional reprodutível para **detectar, segmentar e caracterizar plumas em imagens e vídeos**, integrando visão computacional (**YOLO + SAM + Super-Resolução**), rastreamento temporal do centroide e dados meteorológicos georreferenciados do **Copernicus ERA5** (componentes do vento $u_{10}$ e $v_{10}$, temperatura a $2\text{ m}$, umidade relativa e precipitação).
 
 O relatório completo com todas as métricas, tabelas e respostas detalhadas às **5 Perguntas de Pesquisa** do enunciado está em:
-- 📄 **[`docs/RELATORIO_ANALISE_RESULTADOS.md`](docs/RELATORIO_ANALISE_RESULTADOS.md)**
+- **[`docs/RELATORIO_ANALISE_RESULTADOS.md`](docs/RELATORIO_ANALISE_RESULTADOS.md)**
 
 ---
 
-## 📊 Principais Resultados Visuais
+## Principais Resultados Visuais
 
 ### 1. Detecção YOLO + Segmentação SAM no Conjunto de Teste Independente (Plumas Reais e Fotos Negativas de Nuvens)
 ![Painel YOLO + SAM no Teste Independente](results/figures/painel_teste_real_yolo_sam.png)
@@ -26,7 +26,7 @@ O relatório completo com todas as métricas, tabelas e respostas detalhadas às
 
 ---
 
-## 🔬 Síntese Quantitativa dos Experimentos
+## Síntese Quantitativa dos Experimentos
 
 - **Dataset de imagens reais:** 36 fotos de plumas industriais/vapor coletadas via API do Wikimedia Commons (`data/metadata_plumas_wikimedia.csv`) + 2 fotos próprias de nuvens negativas (`data/raw/nuvens/`), anotadas no Roboflow e divididas em `train` (22 imgs / 42 caixas), `val` (6 imgs / 17 caixas) e `test` independente (3 plumas + 2 negativos de nuvens).
 - **Vídeo próprio de validação:** `data/raw/videoVapor-VentoEra5.mp4` capturado na **Rua Cisne, Jardim Satélite, São José dos Campos – SP** (`lat = -23.2217`, `lon = -45.8906`, `2026-12-06 16:00 BRT` / `19:00 UTC`), com 18 quadros extraídos.
@@ -38,7 +38,7 @@ O relatório completo com todas as métricas, tabelas e respostas detalhadas às
 
 ---
 
-## 📂 Estrutura do Repositório
+## Estrutura do Repositório
 
 ```text
 ProjetoFinal_ModelagemComputacional/
@@ -71,8 +71,8 @@ ProjetoFinal_ModelagemComputacional/
 
 ---
 
-## ▶️ Como Reproduzir no Google Colab
+## Como Reproduzir no Google Colab
 
 1. Clique no selo **"Abrir no Google Colab"** no topo deste README.
 2. Ative a GPU em `Ambiente de execução > Alterar o tipo de ambiente de execução > GPU T4`.
-3. Clique em `Ambiente de execução > Executar tudo` — o notebook clona automaticamente este repositório com os dados brutos, treina o YOLO com `SEED = 42`, executa a segmentação SAM, avalia a Super-Resolução 2x, consulta o Copernicus ERA5 e gera todos os gráficos e métricas.
+3. Clique em `Ambiente de execução > Executar tudo` o notebook clona automaticamente este repositório com os dados brutos, treina o YOLO com `SEED = 42`, executa a segmentação SAM, avalia a Super-Resolução 2x, consulta o Copernicus ERA5 e gera todos os gráficos e métricas.
